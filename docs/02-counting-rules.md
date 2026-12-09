@@ -1,6 +1,6 @@
 # Counting rules
 
-Agreed with Joey on 2026-12-09. The reference implementation is `src/count.mjs`
+Agreed 2026-12-09. The reference implementation is `src/count.mjs`
 (`python/count.py` and `sql/per-agent-counts.sql` are the same logic).
 
 ## Rules
