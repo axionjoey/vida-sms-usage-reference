@@ -1,0 +1,45 @@
+model VidaSmsMessage {
+  id            String   @id @default(cuid())
+  orgId         String
+  org           VidaOrg  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId       String?
+  /// The agent's VidaAgent.vidaAccountId — null for staff-initiated sends
+  /// with no agent (the org "Send test text" action).
+  vidaAccountId Int?
+  direction     String   @default("outbound")
+  toNumber      String
+  fromNumber    String?
+  body          String   @db.Text
+  providerSid   String?
+  /// "queued" | "sent" | "failed" | "blocked" (rate-limited — nothing sent).
+  status        String
+  error         String?
+  callingNumber String?
+  convoUUID     String?
+  roomId        String?
+  createdAt     DateTime @default(now())
+
+  /// v2 (docs/plans/vida-sms-v2-group-mms.md Inc B): the Vida reply
+  /// webhook's `uuid` — dedupes a retried reply-webhook POST from ever
+  /// double-sending. Null for every pre-v2 row and for inbound rows (which
+  /// dedupe on `providerSid` = the SMS API's MessageSid instead).
+  vidaMessageUuid String? @unique
+  /// v2 Inc A: media URLs sent/received with this message (outbound: what
+  /// we told the SMS API to attach; inbound: `MediaUrl{N}` from the
+  /// carrier; reply: `attachments[].url` from Vida).
+  mediaUrls String[] @default([])
+  /// v2 Inc A: the full recipient list for this send (length 1 for a plain
+  /// single-recipient send, length N for a group send) — `toNumber` is
+  /// always the first recipient, kept for back-compat with every pre-v2
+  /// single-recipient query/display path. Empty `[]` only on rows written
+  /// before v2 shipped.
+  recipients String[] @default([])
+  /// v2 Inc A: shared provider sid across every row of one group send (all
+  /// recipients go out in a single Messages.json call, and Bandwidth
+  /// echoes only one `sid` for it) — lets a group send's N rows be
+  /// reassembled for display. Null for a single-recipient send (use
+  /// `providerSid` there instead).
+  groupSid String?
+
+  @@index([orgId, createdAt])
+}

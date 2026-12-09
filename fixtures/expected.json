@@ -1,0 +1,32 @@
+{
+  "range": {
+    "start": "2026-11-01T00:00:00.000Z",
+    "end": "2026-11-30T23:59:59.999Z"
+  },
+  "counts": [
+    {
+      "orgId": "org_A",
+      "vidaAccountId": 1000001,
+      "smsOut": 3,
+      "mmsOut": 2,
+      "smsIn": 3,
+      "mmsIn": 1
+    },
+    {
+      "orgId": "org_A",
+      "vidaAccountId": 1000002,
+      "smsOut": 1,
+      "mmsOut": 0,
+      "smsIn": 0,
+      "mmsIn": 0
+    },
+    {
+      "orgId": "org_B",
+      "vidaAccountId": 1000005,
+      "smsOut": 0,
+      "mmsOut": 1,
+      "smsIn": 0,
+      "mmsIn": 1
+    }
+  ]
+}
